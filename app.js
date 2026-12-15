@@ -13,7 +13,7 @@ function scan(data,source,file,old,demo=false,folderMode=false){
  const keys=Object.keys(data[source]);
  if(!keys.length)throw Error('The source language has no keys.');
  if(old&&!Object.hasOwn(old,source))throw Error('Previous file is missing the source language.');
- reports.hidden=true; if(!folderMode){skips.hidden=true;folderStatus.textContent='Paste a local folder path to scan one file per language.'} issues=[];selected='';counts=Object.create(null);
+ $('reports').hidden=true; if(!folderMode){$('skips').hidden=true;$('folderStatus').textContent='Paste a locale file or folder path. Formats are detected from content.'} issues=[];selected='';counts=Object.create(null);
  languages=Object.keys(data).filter(l=>l!==source);
  let filled=0;
  for(const lang of languages){
@@ -30,6 +30,11 @@ function scan(data,source,file,old,demo=false,folderMode=false){
      if(old&&Object.hasOwn(old[source],key)&&old[source][key]!==text&&old[lang]?.[key]===value)add('Source changed','Warning');
    }
    filled+=n;counts[lang]=Math.floor(n*100/keys.length);
+ }
+ if(folderMode)for(const lang of languages){
+   for(const [key,value] of Object.entries(data[lang])){
+     if(!Object.hasOwn(data[source],key))issues.push({level:'Warning',type:'Key absent from source',key,text:'',lang,value});
+   }
  }
  issues.sort((a,b)=>a.level.localeCompare(b.level));
  const errors=issues.filter(i=>i.level==='Error').length;
@@ -115,5 +120,7 @@ function demo(){
  scan(data,'en','Adventure Quest.json',null,true);
 }
 $('demo').onclick=()=>{demo();$('guide').close()};demo();
+
+
 
 

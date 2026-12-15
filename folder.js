@@ -30,7 +30,7 @@ function report(){
      drawLanguages();filter();
      document.querySelector('article').scrollIntoView({behavior:'smooth'});
    };
-   download.onclick=()=>saveReport(l,[['Key',source,l,'Checks'],...keys.map(key=>[key,data[source][key],Object.hasOwn(data[l],key)?data[l][key]:'',byKey.get(key)?.join(' | ')||'No flags'])]);
+   download.onclick=()=>saveReport(l,[['Key',source,l,'Checks'],...[...new Set([...keys,...Object.keys(data[l])])].map(key=>[key,Object.hasOwn(data[source],key)?data[source][key]:'',Object.hasOwn(data[l],key)?data[l][key]:'',byKey.get(key)?.join(' | ')||'No flags'])]);
    return card;
  }));
 }
@@ -49,7 +49,7 @@ $('folderForm').onsubmit=async event=>{
    skipped.hidden=!next.skipped.length;
    skipped.querySelector('summary').textContent=next.skipped.length+' skipped — show details';
    skipped.querySelector('p').textContent=next.skipped.join('\n');
-   if(locales.length<2)throw Error('Need two or more JSON locale files, such as en.json and fr.json.');
+   if(locales.length<2)throw Error('Need at least two readable languages. Select the locales folder or the parent of language folders.');
    const choices=locales.filter(l=>Object.keys(next.data[l]).length);
    if(!choices.length)throw Error('All locale files are empty.');
    const select=$('folderSource');
@@ -57,8 +57,9 @@ $('folderForm').onsubmit=async event=>{
    select.replaceChildren(...choices.map(l=>new Option(displayLang(l)+' · '+next.files[l],l)));
    select.value=choices.includes(preferred)?preferred:choices.find(l=>/^en(-|$)/.test(l))||choices[0];
    batch=next;report();
-   status.textContent=locales.length+' files read · '+(locales.length-1)+' language reports. Check the source selection below.';
+   status.textContent=next.readCount+' files read · '+(locales.length-1)+' language reports. Check the source selection below.';
  }catch(e){status.className='bad';status.textContent=e.message+' Previous results unchanged.'}
  finally{$('scanFolder').disabled=false}
 };
+
 

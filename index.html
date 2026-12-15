@@ -7,9 +7,9 @@
 <section class="top"><div><h1>Translation overview</h1><div id="file"></div></div>
 <div class="actions"><button id="export"><i data-icon="down"></i>Export CSV</button><button id="import"><i data-icon="up"></i>Import JSON</button></div></section>
 <form id="folderForm" class="folder">
-<label for="folderPath">Game locale folder</label>
-<div><input id="folderPath" required placeholder="C:\Games\MyGame\locales" aria-label="Game locale folder"><button class="primary" id="scanFolder">Scan folder</button></div>
-<small id="folderStatus" role="status">Paste the folder path on this computer. Each locale file should contain JSON.</small>
+<label for="folderPath">Locale file or folder</label>
+<div><input id="folderPath" required placeholder="C:\Games\MyGame\locales" aria-label="Locale file or folder"><button class="primary" id="scanFolder">Scan folder</button></div>
+<small id="folderStatus" role="status">Paste a file or folder path. Reads key=value, JSON and JavaScript dictionaries regardless of extension.</small>
 <details id="skips" hidden><summary></summary><p></p></details>
 </form>
 <section id="metrics"></section>
@@ -23,17 +23,18 @@
 <div class="filters"><label class="search"><i data-icon="search"></i><input type="search" id="query" placeholder="Search keys or text…" aria-label="Search"></label><select id="type" aria-label="Issue type"></select></div>
 <div class="scroll"><table><thead><tr><th>Issue</th><th>Key &amp; source</th><th>Language</th><th>Translation</th></tr></thead><tbody id="rows"></tbody></table></div>
 <footer><span id="range"></span><button id="prev">Previous</button><button id="next">Next</button></footer></article></div>
-<p class="note">Files stay in this browser. Checks flag structural issues. A fluent reviewer should verify meaning.</p>
+<p class="note">Files stay on this computer. Checks flag structural issues. A fluent reviewer should verify meaning.</p>
 </main>
 <dialog id="upload"><form id="form"><h2>Import translations</h2><p>Choose a JSON file with a dictionary for each language.</p>
 <label class="drop">Current release<input type="file" id="current" accept=".json" required></label>
 <label>Source language<select id="source" required></select></label>
 <label>Previous release (optional)<input id="old" type="file" accept=".json"></label>
 <p role="alert" id="error"></p><div class="actions"><button type="button" id="cancel">Cancel</button><button class="primary">Run checks</button></div></form></dialog>
-<dialog id="guide"><h2>JSON format</h2><p>Use one file with a flat dictionary per language. Keep each value as a string.</p><pre>{
+<dialog id="guide"><h2>Locale formats</h2><p>Scan folder accepts files like bg.properties or en.json and language folders like rules/en/game.js. Paste a single file path to scan sibling languages. JavaScript must contain a static object. Shared folders such as common are skipped.</p><h3>Import JSON</h3><p>Use one file with a flat dictionary per language. Keep each value as a string.</p><pre>{
   "en": { "play": "Play" },
   "fr": { "play": "Jouer" }
 }</pre><p>Import a previous release to find translations that stayed the same when the source changed. Export CSV includes only filtered results.</p>
 <div class="actions"><a href="/sample.json" download>Download sample</a><button id="demo">Load demo</button><button id="close">Close</button></div></dialog>
 </body></html>
+
 
