@@ -1,12 +1,22 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Game Localization QA</title><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
+<title>Game Localization QA</title><link rel="stylesheet" href="style.css"><script defer src="app.js"></script><script defer src="folder.js"></script></head>
 <body>
 <header><div class="wrap"><strong><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="white" stroke-width="2"><rect width="34" height="34" rx="10" fill="#7458fa" stroke="none"/><path d="M7 12l10-5 10 5-10 5zM7 17l10 5 10-5M7 22l10 5 10-5"/></svg>Locale<span>QA</span></strong><small>Game localization</small><button id="help">Format guide</button></div></header>
 <main class="wrap">
 <section class="top"><div><h1>Translation overview</h1><div id="file"></div></div>
-<div class="actions"><button id="export"><i data-icon="down"></i>Export CSV</button><button class="primary" id="import"><i data-icon="up"></i>Import JSON</button></div></section>
+<div class="actions"><button id="export"><i data-icon="down"></i>Export CSV</button><button id="import"><i data-icon="up"></i>Import JSON</button></div></section>
+<form id="folderForm" class="folder">
+<label for="folderPath">Game locale folder</label>
+<div><input id="folderPath" required placeholder="C:\Games\MyGame\locales" aria-label="Game locale folder"><button class="primary" id="scanFolder">Scan folder</button></div>
+<small id="folderStatus" role="status">Paste the folder path on this computer. Each locale file should contain JSON.</small>
+<details id="skips" hidden><summary></summary><p></p></details>
+</form>
 <section id="metrics"></section>
+<section class="folder" id="reports" hidden>
+<div class="bar"><h2>Language reports</h2><label>Source <select id="folderSource"></select></label></div>
+<div id="cards"></div>
+</section>
 <div class="grid">
 <aside><h2>Languages <small id="count"></small></h2><div id="langs"></div></aside>
 <article><div class="bar"><h2>Review queue <small id="total"></small></h2><select id="severity" aria-label="Severity"><option value="">All severities</option><option>Error</option><option>Warning</option></select></div>
@@ -26,3 +36,4 @@
 }</pre><p>Import a previous release to find translations that stayed the same when the source changed. Export CSV includes only filtered results.</p>
 <div class="actions"><a href="/sample.json" download>Download sample</a><button id="demo">Load demo</button><button id="close">Close</button></div></dialog>
 </body></html>
+

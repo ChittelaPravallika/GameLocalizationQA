@@ -16,3 +16,14 @@ dialog{padding:26px;width:min(450px,95%);color:inherit}dialog::backdrop{backgrou
  td:first-child small,td:nth-child(3) small{display:inline;margin-left:8px}
  td:nth-child(4){background:#f5f6fb;padding:9px;border-radius:6px}
 }
+.folder{background:white;border:1px solid var(--line);border-radius:15px;padding:18px 22px;margin-bottom:20px}
+.folder label{font-weight:600}.folder form{margin:0}
+#folderForm>div{display:flex;gap:10px;margin:8px 0}
+#folderPath{flex:1;border:1px solid #ccd3e1;border-radius:9px;padding:10px 12px;background:#fafbff}
+#folderStatus{color:var(--muted);font-size:13px}#folderStatus.bad,#skips{color:#a43a29}#skips{margin-top:8px;cursor:pointer}#skips p{white-space:pre-wrap;overflow-wrap:anywhere}
+.folder .bar{padding:0;flex-wrap:wrap}
+#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px;margin-top:14px;max-height:390px;overflow:auto}
+.report{border:1px solid var(--line);padding:14px;border-radius:12px;overflow-wrap:anywhere}
+.report small{display:block;color:var(--muted);margin:3px 0 10px}.report .badge{display:inline-block;margin:2px 4px 2px 0}
+.report .actions{margin-top:12px}.report button{height:32px;color:var(--purple)}
+@media(max-width:550px){#folderForm>div{flex-direction:column}.folder{padding:14px}}

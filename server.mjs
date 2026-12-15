@@ -1,9 +1,11 @@
+import {respond} from './folder.mjs';
 import {createServer} from 'node:http';
 import {readFileSync} from 'node:fs';
 import {spawn} from 'node:child_process';
 
 const server=createServer((req,res)=>{
-  const file={'/':'index.html','/app.js':'app.js','/style.css':'style.css','/sample.json':'sample.json'}[req.url];
+  if(req.url==='/folder')return respond(req,res);
+  const file={'/folder.js':'folder.js','/':'index.html','/app.js':'app.js','/style.css':'style.css','/sample.json':'sample.json'}[req.url];
   if(typeof file!=='string') return res.writeHead(404).end();
   res.writeHead(200,{'Content-Type':({'html':'text/html',css:'text/css',js:'text/javascript',json:'application/json'})[file.split('.').pop()]+'; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});
   res.end(readFileSync(new URL(file,import.meta.url)));
@@ -22,3 +24,4 @@ server.on('listening',()=>{
   }
 });
 start();
+

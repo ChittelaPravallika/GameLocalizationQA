@@ -4,16 +4,16 @@ const paths={up:'M12 16V3m-6 6 6-6 6 6M4 15v6h16v-6',down:'M12 3v13m-6-6 6 6 6-6
 const icon=k=>'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>';
 document.querySelectorAll('i').forEach(el=>el.innerHTML=icon(el.dataset.icon));
 const names=new Intl.DisplayNames(['en'],{type:'language'});
-function nameOf(l){try{return names.of(l.replaceAll('_','-'))||l}catch{return l}}
+function nameOf(l){if(l==="jp")return "Japanese";try{return names.of(l.replaceAll('_','-'))||l}catch{return l}}
 let issues=[],filtered=[],page=0,selected='',languages=[],counts={},size=8;
 const tokens=(s,re)=>JSON.stringify((s.match(re)||[]).sort());
 const variables=/\{[\w.-]+\}|%(?:\d+\$)?[sdf]/g;
 const numbers=s=>tokens(s.replace(variables,''),/\d+/g);
-function scan(data,source,file,old,demo=false){
+function scan(data,source,file,old,demo=false,folderMode=false){
  const keys=Object.keys(data[source]);
  if(!keys.length)throw Error('The source language has no keys.');
  if(old&&!Object.hasOwn(old,source))throw Error('Previous file is missing the source language.');
- issues=[];selected='';counts=Object.create(null);
+ reports.hidden=true; if(!folderMode){skips.hidden=true;folderStatus.textContent='Paste a local folder path to scan one file per language.'} issues=[];selected='';counts=Object.create(null);
  languages=Object.keys(data).filter(l=>l!==source);
  let filled=0;
  for(const lang of languages){
@@ -52,7 +52,7 @@ function drawLanguages(){
 }
 function filter(){
  const q=$('query').value.trim().toLowerCase();
- filtered=issues.filter(i=>(!selected||i.lang===selected)&&(!$('severity').value||$('severity').value===i.level)&&(!$('type').value||$('type').value===i.type)&&[i.key,i.text,i.value,i.lang,nameOf(i.lang)].some(s=>s.toLowerCase().includes(q)));
+ filtered=issues.filter(i=>(!selected||i.lang===selected||i.type==="Blank source")&&(!$('severity').value||$('severity').value===i.level)&&(!$('type').value||$('type').value===i.type)&&[i.key,i.text,i.value,i.lang,nameOf(i.lang)].some(s=>s.toLowerCase().includes(q)));
  page=0;render();
 }
 function render(){
@@ -115,3 +115,5 @@ function demo(){
  scan(data,'en','Adventure Quest.json',null,true);
 }
 $('demo').onclick=()=>{demo();$('guide').close()};demo();
+
+
