@@ -16,3 +16,8 @@ Exit codes are 0 for no errors, 1 for translation errors and 2 for invalid input
 ## Updates
 
 From the project folder run git pull --ff-only to retrieve new commits.
+## Browser dashboard
+
+Run npm start, then open the local address printed in the terminal if the browser does not open automatically. Stop with Ctrl+C.
+
+Select Import JSON to replace the demo. Choose your source language and optionally add the previous release. Coverage is the percentage of target entries with nonblank values, rounded down. The review queue lists issues, so one translation can appear more than once. Export CSV includes all pages matching the active filters. Refreshing clears imported data.

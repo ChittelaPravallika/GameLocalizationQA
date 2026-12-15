@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Game Localization QA</title><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
+<body>
+<header><div class="wrap"><strong><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="white" stroke-width="2"><rect width="34" height="34" rx="10" fill="#7458fa" stroke="none"/><path d="M7 12l10-5 10 5-10 5zM7 17l10 5 10-5M7 22l10 5 10-5"/></svg>Locale<span>QA</span></strong><small>Game localization</small><button id="help">Format guide</button></div></header>
+<main class="wrap">
+<section class="top"><div><h1>Translation overview</h1><div id="file"></div></div>
+<div class="actions"><button id="export"><i data-icon="down"></i>Export CSV</button><button class="primary" id="import"><i data-icon="up"></i>Import JSON</button></div></section>
+<section id="metrics"></section>
+<div class="grid">
+<aside><h2>Languages <small id="count"></small></h2><div id="langs"></div></aside>
+<article><div class="bar"><h2>Review queue <small id="total"></small></h2><select id="severity" aria-label="Severity"><option value="">All severities</option><option>Error</option><option>Warning</option></select></div>
+<div class="filters"><label class="search"><i data-icon="search"></i><input type="search" id="query" placeholder="Search keys or text…" aria-label="Search"></label><select id="type" aria-label="Issue type"></select></div>
+<div class="scroll"><table><thead><tr><th>Issue</th><th>Key &amp; source</th><th>Language</th><th>Translation</th></tr></thead><tbody id="rows"></tbody></table></div>
+<footer><span id="range"></span><button id="prev">Previous</button><button id="next">Next</button></footer></article></div>
+<p class="note">Files stay in this browser. Checks flag structural issues. A fluent reviewer should verify meaning.</p>
+</main>
+<dialog id="upload"><form id="form"><h2>Import translations</h2><p>Choose a JSON file with a dictionary for each language.</p>
+<label class="drop">Current release<input type="file" id="current" accept=".json" required></label>
+<label>Source language<select id="source" required></select></label>
+<label>Previous release (optional)<input id="old" type="file" accept=".json"></label>
+<p role="alert" id="error"></p><div class="actions"><button type="button" id="cancel">Cancel</button><button class="primary">Run checks</button></div></form></dialog>
+<dialog id="guide"><h2>JSON format</h2><p>Use one file with a flat dictionary per language. Keep each value as a string.</p><pre>{
+  "en": { "play": "Play" },
+  "fr": { "play": "Jouer" }
+}</pre><p>Import a previous release to find translations that stayed the same when the source changed. Export CSV includes only filtered results.</p>
+<div class="actions"><a href="/sample.json" download>Download sample</a><button id="demo">Load demo</button><button id="close">Close</button></div></dialog>
+</body></html>

@@ -2,9 +2,9 @@
   "name": "game-localization-qa",
   "version": "0.1.0",
   "private": true,
-  "description": "Run npm start for sample data or npm run check -- file.json en for your own translations.",
+  "description": "Local game translation dashboard and JSON checker",
   "scripts": {
-    "start": "node qa.mjs sample.json",
+    "start": "node server.mjs",
     "check": "node qa.mjs",
     "test": "node --test qa.test.mjs"
   },
